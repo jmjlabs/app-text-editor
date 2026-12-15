@@ -1,0 +1,17 @@
+{
+  "name": "@jmjlabs/app-text-editor",
+  "version": "1.0.0",
+  "description": "Piece-Table text & code editor engine built with strict TypeScript featuring append-only buffer slicing, O(P) non-copying inserts/deletes, line/column offset indexing, regex Find & Replace, multi-tab buffers, and reversible command history.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "lint": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "bun-types": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-text-editor | @jmjlabs Piece-Table Buffer Workbench</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>app-text-editor</h1>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="new-tab-btn" class="btn-outline">+ New Buffer</button>
+        <label class="btn-outline file-label">
+          Open File <input id="open-file-input" type="file" hidden />
+        </label>
+        <button type="button" id="undo-btn" class="btn-outline" disabled>Undo</button>
+        <button type="button" id="redo-btn" class="btn-outline" disabled>Redo</button>
+        <button type="button" id="find-toggle-btn" class="btn-outline">Find / Replace (Ctrl+F)</button>
+        <button type="button" id="save-btn" class="btn-primary">Download File (Ctrl+S)</button>
+      </div>
+    </header>
+
+    <nav id="tabs-bar" class="tabs-bar" aria-label="Open Buffers"></nav>
+
+    <section id="find-panel" class="find-panel" style="display:none">
+      <input id="find-input" type="text" placeholder="Search pattern..." />
+      <input id="replace-input" type="text" placeholder="Replace with..." />
+      <label><input id="case-chk" type="checkbox" /> Aa</label>
+      <label><input id="regex-chk" type="checkbox" /> .*</label>
+      <button type="button" id="find-next-btn" class="btn-outline">Next Match</button>
+      <button type="button" id="replace-all-btn" class="btn-primary">Replace All</button>
+      <span id="find-count" class="find-count">0 matches</span>
+    </section>
+
+    <main class="editor-frame">
+      <div id="line-gutter" class="line-gutter" aria-hidden="true">1</div>
+      <textarea id="editor-textarea" spellcheck="false" aria-label="Document Buffer"></textarea>
+    </main>
+
+    <footer class="statusbar">
+      <div id="status-cursor">Ln 1, Col 1</div>
+      <div id="status-stats">0 chars &middot; 0 B &middot; 0 words &middot; 0 pieces</div>
+    </footer>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
